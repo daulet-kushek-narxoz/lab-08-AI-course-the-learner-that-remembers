@@ -5,7 +5,9 @@
 - Build the complete Lab 08 program with the student making the key design choices.
 - Declare AI assistance accurately in DESIGN.md.
 - Student chose readable JSON checkpoints.
-- Test framework discussion is pending: pytest or unittest. Do not assume approval of pytest yet.
+- Student chose pytest and saving evaluation metrics in each checkpoint.
+- Use simple student-style prose, no emoji or long dashes; no Co-authored-by trailers.
+- Give the student a five-minute answer window while doing independent work after asking questions.
 - Lab 07 source: `../lab-07-AI-course/lab07_three_routes.ipynb`, code cells 6 and 9.
 - Preserve Lab 07 files and the supplied `lab08_core.py` unchanged.
 
@@ -20,12 +22,15 @@
 - Compared Python ASTs: all three functions match the Lab 07 functions exactly.
 - Ran `check_bellman_backup` and `check_q_learning`: both passed.
 - `git diff --check` passed.
+- Implemented training, evaluation, and versioned JSON storage with checksums and atomic replacement.
+- Initial test suite: 55 passed. Covers reference-loop equality, session boundaries,
+  RNG/visit restoration, corrupt files, and failed replacement preserving the old checkpoint.
+- Installed pytest 9.0.2 and pinned its dependencies in requirements.txt.
 
 ## Next
 
-- Resolve the student's test-tool preference.
-- Discuss/check the state needed for exact continuation, then implement training and JSON storage.
-- Implement the CLI, evaluation, comparison, robust errors, tests, CI, README, and DESIGN.
+- Implement CLI train/evaluate/compare and command-line failure tests.
+- Add CI, write README and DESIGN, and verify a fresh-clone install.
 - Make real incremental commits using the existing `gitx` Narxoz wrapper.
 
 ## Commands and resources
@@ -35,5 +40,5 @@
 - No background service, port, database, or persistent process was started by this chat.
 - Chat-created files: `.venv/`, `shoplearn/__init__.py`, `shoplearn/learners.py`,
   `requirements.txt`, and this checkpoint. `.gitignore` was extended.
-- First milestone is ready for a local Narxoz-profile commit, `Reuse Lab 07 learners and pin NumPy`.
+- Local Narxoz-profile commit: `84fc331 Reuse Lab 07 learners and pin NumPy`.
 - No pushes made by this chat yet.

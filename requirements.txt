@@ -1,0 +1,2 @@
+# Reuse the NumPy version already used by this project's Lab 07 notebook.
+numpy==2.5.5

@@ -26,10 +26,11 @@
 - Initial test suite: 55 passed. Covers reference-loop equality, session boundaries,
   RNG/visit restoration, corrupt files, and failed replacement preserving the old checkpoint.
 - Installed pytest 9.0.2 and pinned its dependencies in requirements.txt.
+- Implemented train/evaluate/compare CLI with short errors and resume-setting checks.
+- Full test suite: 89 passed in 22.45 seconds, including separate-process resume tests.
 
 ## Next
 
-- Implement CLI train/evaluate/compare and command-line failure tests.
 - Add CI, write README and DESIGN, and verify a fresh-clone install.
 - Make real incremental commits using the existing `gitx` Narxoz wrapper.
 
@@ -41,4 +42,5 @@
 - Chat-created files: `.venv/`, `shoplearn/__init__.py`, `shoplearn/learners.py`,
   `requirements.txt`, and this checkpoint. `.gitignore` was extended.
 - Local Narxoz-profile commit: `84fc331 Reuse Lab 07 learners and pin NumPy`.
+- Local Narxoz-profile commit: `57643d2 Save and restore complete training state with regression tests`.
 - No pushes made by this chat yet.

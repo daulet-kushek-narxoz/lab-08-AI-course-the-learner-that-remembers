@@ -7,3 +7,6 @@ __pycache__/
 
 # Local training output; keep checkpoint files in this directory.
 checkpoints/
+
+# Local development notes.
+/HANDOFF.md

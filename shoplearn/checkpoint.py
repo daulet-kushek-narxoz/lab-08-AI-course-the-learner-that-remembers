@@ -157,6 +157,14 @@ def _restore(data):
     training = TrainingState(settings, q, visits, env, agent_rng, days)
 
     evaluation = data["evaluation"]
+    if not isinstance(evaluation, dict):
+        raise ValueError("saved evaluation must be an object")
+    for name in ("days_trained", "fee", "seed"):
+        if type(evaluation[name]) is not int:
+            raise ValueError(f"invalid evaluation {name}")
+    policy = evaluation["policy"]
+    if not isinstance(policy, list) or any(type(order) is not int for order in policy):
+        raise ValueError("saved policy must contain integers")
     expected = {
         "days_trained": days, "fee": settings.fee, "seed": settings.seed,
         "q_sha256": q_sha256(q),

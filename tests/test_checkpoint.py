@@ -99,3 +99,15 @@ def test_failed_replace_preserves_existing_file(checkpoint, monkeypatch):
         save_checkpoint(checkpoint, training)
     assert checkpoint.read_bytes() == original
     assert list(checkpoint.parent.glob("*.tmp")) == []
+
+
+def test_policy_types_are_validated(checkpoint):
+    data = json.loads(checkpoint.read_text(encoding="utf-8"))
+    data.pop("checksum")
+    data["evaluation"]["policy"] = [float(order) for order in data["evaluation"]["policy"]]
+    data["checksum"] = hashlib.sha256(json.dumps(
+        data, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode()).hexdigest()
+    checkpoint.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(CheckpointError, match="policy must contain integers"):
+        load_checkpoint(checkpoint)
